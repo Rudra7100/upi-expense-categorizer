@@ -21,6 +21,10 @@ SAMPLE_CSV = """date,raw_description,amount,type
 """
 
 st.set_page_config(page_title="UPI Expense Categorizer", page_icon="💸", layout="wide")
+
+if "manual_txns" not in st.session_state:
+    st.session_state["manual_txns"] = []
+
 st.title("💸 UPI & Bank Statement Expense Categorizer")
 st.caption("Modular, local-first personal finance parser for Indian UPI & bank statements.")
 
@@ -38,9 +42,33 @@ with st.sidebar:
     new_kw = st.text_input("Merchant keyword (e.g., chaayos)")
     new_cat = st.selectbox("Assign Category", options=list(rules.keys()))
     if st.button("Save Rule to JSON", use_container_width=True):
-        save_category_rule(new_cat, new_kw)
-        st.success(f"Saved '{new_kw}' -> {new_cat}")
-        st.rerun()
+        if new_kw.strip():
+            save_category_rule(new_cat, new_kw)
+            st.success(f"Saved '{new_kw}' -> {new_cat}")
+            st.rerun()
+
+    st.header("4. Add Transaction Manually")
+    with st.form("manual_txn_form", clear_on_submit=True):
+        m_date = st.date_input("Date")
+        m_desc = st.text_input("UPI Narration / Merchant", placeholder="e.g., UPI/998877/CHAAYOS CAFE/UPI")
+        m_amount = st.number_input("Amount (₹)", min_value=1.0, value=150.0, step=10.0)
+        m_type = st.selectbox("Type", options=["DEBIT", "CREDIT"])
+        if st.form_submit_button("➕ Add Entry", use_container_width=True):
+            if m_desc.strip():
+                st.session_state["manual_txns"].append(
+                    {
+                        "date": str(m_date),
+                        "raw_description": m_desc.strip(),
+                        "amount": float(m_amount),
+                        "type": m_type,
+                    }
+                )
+                st.rerun()
+
+    if st.session_state["manual_txns"]:
+        if st.button(f"Clear Manual Entries ({len(st.session_state['manual_txns'])})", use_container_width=True):
+            st.session_state["manual_txns"] = []
+            st.rerun()
 
 if uploaded_file is not None:
     if uploaded_file.name.lower().endswith(".pdf"):
@@ -49,7 +77,11 @@ if uploaded_file is not None:
         raw_df = pd.read_csv(uploaded_file)
 else:
     raw_df = pd.read_csv(io.StringIO(SAMPLE_CSV))
-    st.info("Showing sample Indian UPI transactions. Upload a CSV or PDF in the sidebar!")
+    st.info("Showing sample Indian UPI transactions. Upload a CSV/PDF or add entries manually in the sidebar!")
+
+if st.session_state["manual_txns"]:
+    manual_df = pd.DataFrame(st.session_state["manual_txns"])
+    raw_df = pd.concat([raw_df, manual_df], ignore_index=True)
 
 df = process_transactions(raw_df, rules)
 debits = df[df["type"] == "DEBIT"]
