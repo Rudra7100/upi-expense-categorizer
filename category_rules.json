@@ -1,0 +1,30 @@
+{
+  "Food & Dining": [
+    "zomato", "swiggy", "blinkit", "zepto", "bigbasket", "instamart",
+    "dominos", "mcdonalds", "kfc", "starbucks", "chaayos", "cafe", "bakery"
+  ],
+  "Travel & Commute": [
+    "uber", "ola", "rapido", "irctc", "redbus", "makemytrip", "indigo",
+    "metro", "pmpml", "bmtc", "petrol", "hpcl", "bpcl", "iocl", "fastag"
+  ],
+  "Bills & Utilities": [
+    "jio", "airtel", "vi", "vodafone", "bsnl", "fibernet", "bescom",
+    "msedcl", "tata power", "adani", "gas", "broadband", "recharge", "electricity"
+  ],
+  "Shopping": [
+    "amazon", "flipkart", "myntra", "ajio", "nykaa", "meesho",
+    "decathlon", "croma", "dmart", "zudio"
+  ],
+  "Entertainment": [
+    "netflix", "spotify", "prime", "hotstar", "youtube", "bookmyshow", "pvr", "inox"
+  ],
+  "Education": [
+    "udemy", "coursera", "nptel", "leetcode", "college", "exam", "stationery", "xerox"
+  ],
+  "Health & Pharmacy": [
+    "pharmeasy", "1mg", "apollo", "medplus", "netmeds", "hospital", "pharmacy"
+  ],
+  "Transfers & Cash": [
+    "atm", "self", "neft", "imps", "rtgs", "cred", "splitwise"
+  ]
+}
